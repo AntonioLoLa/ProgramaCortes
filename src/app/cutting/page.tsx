@@ -11,20 +11,40 @@ type Cut = {
 };
 
 export default function CuttingPage() {
-  const [numCuts, setNumCuts] = useState(0);
+  const [numCuts, setNumCuts] = useState('');
   const [cuts, setCuts] = useState<Cut[]>([]);
   const [result, setResult] = useState<string | null>(null);
   const [warning, setWarning] = useState(false);
   const [errors, setErrors] = useState<{ length: boolean; quantity: boolean }[]>([]);
 
+
+
   const handleNumChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseInt(e.target.value);
-    setNumCuts(value);
-    setCuts(Array.from({ length: value }, () => ({ length: null, quantity: null })));
-    setErrors(Array.from({ length: value }, () => ({ length: false, quantity: false })));
-    setResult(null);
-    setWarning(false);
+    const raw = e.target.value;
+  
+    if (raw === '') {
+      setNumCuts('');
+      setCuts([]);
+      setErrors([]);
+      setResult(null);
+      setWarning(false);
+      return;
+    }
+  
+
+    const value = parseInt(raw);
+    if (!isNaN(value) && value > 0) {
+      const clean = String(value);
+      setNumCuts(clean);
+      const count = parseInt(clean);
+      setCuts(Array.from({ length: count }, () => ({ length: null, quantity: null })));
+      setErrors(Array.from({ length: count }, () => ({ length: false, quantity: false })));
+      setResult(null);
+      setWarning(false);
+    }
   };
+  
+  
 
   const handleCutChange = (index: number, key: 'length' | 'quantity', value: number) => {
     const updatedCuts = [...cuts];
@@ -36,7 +56,8 @@ export default function CuttingPage() {
     setErrors(updatedErrors);
   };
 
-  const useScrap = (cut: number, scraps: number[]): boolean => {
+
+  const applyScrapHelper = (cut: number, scraps: number[]): boolean => {
     const index = scraps.findIndex(s => s >= cut);
     if (index !== -1) {
       const leftover = scraps[index] - cut;
@@ -53,7 +74,7 @@ export default function CuttingPage() {
     let remaining = BAR_LENGTH;
 
     while (done < quantity) {
-      if (!useScrap(length, scraps)) {
+      if (!applyScrapHelper(length, scraps)) {
         remaining -= length;
 
         if (done === quantity - 1) {
@@ -77,13 +98,12 @@ export default function CuttingPage() {
   };
 
   const handleCalculate = () => {
-    let hasError = false;
     const updatedErrors = cuts.map(cut => ({
-      length: !cut.length || cut.length <= 0,
-      quantity: !cut.quantity || cut.quantity <= 0,
+      length: cut.length === null || cut.length <= 0,
+      quantity: cut.quantity === null || cut.quantity <= 0,
     }));
 
-    hasError = updatedErrors.some(err => err.length || err.quantity);
+    const hasError = updatedErrors.some(err => err.length || err.quantity);
     setErrors(updatedErrors);
 
     if (hasError) {
@@ -133,7 +153,7 @@ export default function CuttingPage() {
 
         <form>
           <label className="block mb-2 font-medium">
-            ¿Cuántas medidas diferentes quieres ingresar?
+            ¿Cuántas medidas diferentes deseas ingresar?
           </label>
           <input
             type="number"
@@ -142,7 +162,8 @@ export default function CuttingPage() {
             onChange={handleNumChange}
             onKeyDown={(e) => handleEnterKey(e, false)}
             className="border rounded p-2 w-full mb-4"
-          />
+            />
+
 
           {cuts.map((cut, index) => {
             const isLastInput = index === cuts.length - 1;
