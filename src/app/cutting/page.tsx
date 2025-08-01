@@ -17,11 +17,9 @@ export default function CuttingPage() {
   const [warning, setWarning] = useState(false);
   const [errors, setErrors] = useState<{ length: boolean; quantity: boolean }[]>([]);
 
-
-
   const handleNumChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
-  
+
     if (raw === '') {
       setNumCuts('');
       setCuts([]);
@@ -30,7 +28,6 @@ export default function CuttingPage() {
       setWarning(false);
       return;
     }
-  
 
     const value = parseInt(raw);
     if (!isNaN(value) && value > 0) {
@@ -43,8 +40,6 @@ export default function CuttingPage() {
       setWarning(false);
     }
   };
-  
-  
 
   const handleCutChange = (index: number, key: 'length' | 'quantity', value: number) => {
     const updatedCuts = [...cuts];
@@ -55,7 +50,6 @@ export default function CuttingPage() {
     updatedErrors[index][key] = false;
     setErrors(updatedErrors);
   };
-
 
   const applyScrapHelper = (cut: number, scraps: number[]): boolean => {
     const index = scraps.findIndex(s => s >= cut);
@@ -143,6 +137,8 @@ export default function CuttingPage() {
     }
   };
 
+  const parsedNumCuts = parseInt(numCuts);
+
   return (
     <div className="min-h-screen bg-gray-100">
       <div className="max-w-3xl mx-auto py-10 px-4">
@@ -162,8 +158,7 @@ export default function CuttingPage() {
             onChange={handleNumChange}
             onKeyDown={(e) => handleEnterKey(e, false)}
             className="border rounded p-2 w-full mb-4"
-            />
-
+          />
 
           {cuts.map((cut, index) => {
             const isLastInput = index === cuts.length - 1;
@@ -205,13 +200,13 @@ export default function CuttingPage() {
           })}
         </form>
 
-        {numCuts > 0 && (
+        {parsedNumCuts > 0 && (
           <div className="flex gap-4 mt-6">
             <button
               type="button"
               onClick={() => {
                 setCuts([]);
-                setNumCuts(0);
+                setNumCuts('');
                 setResult(null);
                 setWarning(false);
                 setErrors([]);
