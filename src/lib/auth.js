@@ -1,5 +1,11 @@
+const username = process.env.AUTH_USERNAME;
+const passwordHash = process.env.AUTH_PASSWORD_HASH;
+
+if (!username || !passwordHash) {
+  throw new Error('Faltan las variables de entorno AUTH_USERNAME o AUTH_PASSWORD_HASH');
+}
+
 export const AUTH_CREDENTIALS = {
-    username: 'admin',
-    passwordHash: '610b5b91238e5f042ffabde649dfc257a9b26c5e1dd4b89e9c0111ba46828387',
-  };
-  
+  username,
+  passwordHash,
+};
