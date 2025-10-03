@@ -34,4 +34,4 @@ Esta es una herramienta web desarrollada para **MAFAC**, con el propósito de op
 
 ---
 
-© MAFAC | Desarrollado por Antonio Lozano Larrubia
+© MAFAC | Desarrollado por Antonio Lozano Larrubia 
