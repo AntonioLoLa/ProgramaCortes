@@ -50,21 +50,9 @@ export default function CuttingPage() {
     setErrors(updatedErrors);
   };
 
-  const applyScrap = (cut: number, scraps: number[]): boolean => {
-    scraps.sort((a, b) => a - b); // Try from smallest to biggest leftover
-    const index = scraps.findIndex((s) => s >= cut);
-    if (index !== -1) {
-      const leftover = scraps[index] - cut;
-      scraps.splice(index, 1);
-      if (leftover > 0) scraps.push(leftover);
-      return true;
-    }
-    return false;
-  };
-
   const calculateBars = (sortedCuts: Cut[]): {bars: number; scraps: number[]} => {
     const bars: number[] = [];
-    const scraps: number[] = []; // acumular sobrantes explícitamente
+    const scraps: number[] = [];
   
     for (const cut of sortedCuts) {
       const length = cut.length!;

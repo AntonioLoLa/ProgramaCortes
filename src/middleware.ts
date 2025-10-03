@@ -12,7 +12,7 @@ export async function middleware(request: NextRequest) {
   try {
     await verifyToken(token);
     return NextResponse.next();
-  } catch (err) {
+  } catch {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 }

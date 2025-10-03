@@ -1,20 +1,24 @@
-import { SignJWT, jwtVerify } from 'jose';
+import { SignJWT, jwtVerify, JWTPayload } from 'jose';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET) throw new Error('Falta la variable JWT_SECRET');
 
 const secret = new TextEncoder().encode(JWT_SECRET);
 
-export async function signToken(payload: { [key: string]: string }): Promise<string> {
+export interface TokenPayload extends JWTPayload {
+  username: string;
+}
+
+export async function signToken(payload: TokenPayload): Promise<string> {
   return await new SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })
     .setExpirationTime('1d')
     .sign(secret);
 }
 
-export async function verifyToken(token: string): Promise<any> {
+export async function verifyToken(token: string): Promise<TokenPayload> {
   const { payload } = await jwtVerify(token, secret);
-  return payload;
+  return payload as TokenPayload;
 }
 
 const username = process.env.AUTH_USERNAME;

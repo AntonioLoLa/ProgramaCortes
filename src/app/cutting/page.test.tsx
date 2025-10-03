@@ -2,7 +2,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import CuttingPage from './page';
 
-jest.mock('@/components/LogoutButton', () => () => <button>Logout</button>);
+jest.mock('@/components/LogoutButton', () => {
+  const MockLogoutButton = () => <button>Logout</button>;
+  MockLogoutButton.displayName = 'MockLogoutButton';
+  return MockLogoutButton;
+});
 
 const getCalculateButton = () => {
   const buttons = screen.getAllByText(/calcular/i);
