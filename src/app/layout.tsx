@@ -3,8 +3,11 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'MAFAC | Herramienta de corte',
+  title: 'MAFAC',
   description: 'Aplicación para cálculo eficiente de cortes de barra',
+  icons: {
+    icon: '/img/logo-mafac.ico',
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

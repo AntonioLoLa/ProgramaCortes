@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MAFAC – Herramienta de corte
 
-## Getting Started
+Esta es una herramienta web desarrollada para **MAFAC**, con el propósito de optimizar el uso de barras de material mediante cortes eficientes.
 
-First, run the development server:
+## Funcionalidad
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Permite ingresar múltiples medidas de corte con sus cantidades.
+- Ordena automáticamente los cortes de mayor a menor para mejorar la eficiencia.
+- Calcula la cantidad mínima de barras necesarias para realizar todos los cortes.
+- Muestra advertencias si:
+  - Algún sobrante es menor o igual a 10 mm (posible pérdida por tolerancia).
+  - La suma total de cortes coincide exactamente con la longitud de una barra (riesgo de fallar por el corte real).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Seguridad
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Acceso protegido por login.
+- Las credenciales se validan mediante un sistema hash + JWT.
+- Rutas como `/cutting` están protegidas mediante middleware.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tecnologías usadas
 
-## Learn More
+- **Next.js 15** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **JWT** para autenticación
+- **Crypto** para hashear contraseñas
 
-To learn more about Next.js, take a look at the following resources:
+## Cómo usar
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Iniciar sesión con las credenciales proporcionadas.
+2. Introducir cuántas medidas de corte se quieren.
+3. Ingresar longitud y cantidad para cada medida.
+4. Presionar **Calcular** para obtener el número de barras necesarias.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© MAFAC | Desarrollado por Antonio Lozano Larrubia

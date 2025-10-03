@@ -6,8 +6,8 @@ export default function LogoutButton() {
   const router = useRouter();
 
   const handleLogout = async () => {
-    await fetch('/api/logout', { method: 'POST' });
-    router.push('/login');
+    const res = await fetch('/api/logout', { method: 'POST' });
+    if (res.ok) router.push('/login');
   };
 
   return (

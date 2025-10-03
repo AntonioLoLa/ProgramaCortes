@@ -1,18 +1,22 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { verifyToken } from '@/lib/auth';
 
-export function middleware(request: NextRequest) {
-  const isLoggedIn = request.cookies.get('auth')?.value === 'true';
+export async function middleware(request: NextRequest) {
+  const token = request.cookies.get('token')?.value;
 
-  if (!isLoggedIn && request.nextUrl.pathname.startsWith('/cutting')) {
+  if (!token) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  return NextResponse.next();
+  try {
+    await verifyToken(token);
+    return NextResponse.next();
+  } catch (err) {
+    return NextResponse.redirect(new URL('/login', request.url));
+  }
 }
 
-
-// Protect specific routes
 export const config = {
   matcher: ['/cutting/:path*'],
 };
