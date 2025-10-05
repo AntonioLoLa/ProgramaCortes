@@ -1,9 +1,8 @@
 // src/app/api/logout/route.ts
 import { NextResponse } from 'next/server';
 
-export async function POST(request: Request) {
-  const loginUrl = new URL('/login', request.url);
-  const res = NextResponse.redirect(loginUrl);
+export async function POST() {
+  const res = NextResponse.json({ success: true });
 
   res.cookies.set('token', '', {
     maxAge: 0,

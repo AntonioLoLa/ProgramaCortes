@@ -1,13 +1,12 @@
 'use client';
-
 import { useRouter } from 'next/navigation';
 
 export default function LogoutButton() {
   const router = useRouter();
 
   const handleLogout = async () => {
-    const res = await fetch('/api/logout', { method: 'POST' });
-    if (res.ok) router.push('/login');
+    await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+    router.push('/login');
   };
 
   return (

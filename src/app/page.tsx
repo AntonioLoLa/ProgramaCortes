@@ -3,9 +3,9 @@ import { redirect } from 'next/navigation';
 
 export default async function HomePage() {
   const cookieStore = await cookies();
-  const isAuth = cookieStore.get('auth')?.value === 'true';
+  const token = cookieStore.get('token')?.value;
 
-  if (isAuth) {
+  if (token) {
     redirect('/cutting');
   }
 
