@@ -1,12 +1,19 @@
-name: Manual Trigger Test
+name: Basic CI
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: 
 
 jobs:
   greet:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Say hello
-        run: echo "This is a manually triggered workflow 🚀"
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Greet
+        run: echo "Hello, this workflow ran for commit $GITHUB_SHA"
