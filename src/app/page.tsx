@@ -20,7 +20,7 @@ export default async function HomePage() {
         >
           Ir a Iniciar sesión
         </a>
-      </div>
+      </div> 
     </main>
   );
 }
