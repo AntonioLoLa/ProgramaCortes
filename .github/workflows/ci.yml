@@ -2,26 +2,25 @@ name: CI
 
 on:
   push:
-    branches: [ main ]        
+    branches: [main]
   pull_request:
-    branches: [ main ]      
-  workflow_dispatch:         
+  workflow_dispatch:
 
 jobs:
-  test:
+  test-and-build:
     runs-on: ubuntu-latest
-
+    env:
+      # Dummy values: the build only needs them to be present.
+      JWT_SECRET: ci-only-secret
+      AUTH_USERNAME: ci
+      AUTH_PASSWORD_HASH: 0000000000000000000000000000000000000000000000000000000000000000
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22.13.1   
-
-      - name: Install dependencies
-        run: yarn install
-
-      - name: Run tests
-        run: yarn test
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+      - run: yarn test
+      - run: yarn build
